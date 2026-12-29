@@ -1,0 +1,1027 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הספרייה הביתית שלי</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 64 64&#39;%3E%3Crect width=&#39;64&#39; height=&#39;64&#39; rx=&#39;14&#39; fill=&#39;%23881337&#39;/%3E%3Cpath d=&#39;M16 19c5 0 11 1.8 16 5.2C37 20.8 43 19 48 19v26c-5 0-11 1.8-16 5-5-3.2-11-5-16-5V19z&#39; fill=&#39;%23ffffff&#39;/%3E%3Cpath d=&#39;M32 24.2V50&#39; stroke=&#39;%23881337&#39; stroke-width=&#39;2.5&#39; stroke-linecap=&#39;round&#39;/%3E%3Cpath d=&#39;M21 26h6M21 32h6M37 26h6M37 32h6&#39; stroke=&#39;%23fecdd3&#39; stroke-width=&#39;2.2&#39; stroke-linecap=&#39;round&#39;/%3E%3C/svg%3E">
+    <!-- טעינת Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- טעינת גופן Heebo המותאם לעברית -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <!-- טעינת html2pdf ליצירת קובץ PDF עם תמיכה בעברית -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #f6f3f2;
+            background-image:
+                radial-gradient(at 15% 10%, rgba(136, 19, 55, 0.07) 0px, transparent 50%),
+                radial-gradient(at 85% 90%, rgba(120, 113, 108, 0.08) 0px, transparent 50%),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 31px,
+                    rgba(168, 162, 158, 0.12) 31px,
+                    rgba(168, 162, 158, 0.12) 32px
+                );
+            background-attachment: fixed;
+            font-size: 13.5px;
+        }
+        /* עיצוב מותאם לפס הגלילה */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f5f4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6d3d1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a29e;
+        }
+    </style>
+</head>
+<body class="text-stone-800 antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- סרגל עליון -->
+    <header class="bg-white/95 border-b border-stone-200 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-rose-900 text-white p-2.5 rounded-xl shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-stone-900">הספרייה הביתית שלי</h1>
+                    <p class="text-xs text-stone-500" id="statsText">טוען נתונים...</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+                <button onclick="openAddModal()" class="flex-1 sm:flex-none bg-rose-900 hover:bg-rose-950 text-white font-medium py-2.5 px-4 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 text-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path>
+                    </svg>
+                    הוסף ספר
+                </button>
+                <div class="relative" id="pdfDropdownWrapper">
+                    <button onclick="handlePdfButtonClick(event)" title="הורד רשימת ספרים לפי א&#34;ב (PDF)" class="bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 font-medium py-2.5 px-3.5 rounded-xl transition-colors flex items-center justify-center gap-1.5 text-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-6 4h4"></path>
+                        </svg>
+                        <span>רשימה</span>
+                    </button>
+                    <div id="pdfMenu" class="hidden absolute left-0 mt-2 w-60 bg-white rounded-xl shadow-lg border border-stone-200 py-1.5 z-50 text-right">
+                        <button type="button" onclick="exportPDF(true); closePdfMenu();" class="w-full text-right px-4 py-2 text-xs text-stone-700 hover:bg-rose-50 hover:text-rose-900 flex flex-col gap-0.5">
+                            <span class="font-semibold">הורד לפי הסינון הנוכחי</span>
+                            <span id="pdfFilteredSubtitle" class="text-[11px] text-stone-500 truncate"></span>
+                        </button>
+                        <div class="border-t border-stone-100 my-1"></div>
+                        <button type="button" onclick="exportPDF(false); closePdfMenu();" class="w-full text-right px-4 py-2 text-xs text-stone-700 hover:bg-rose-50 hover:text-rose-900 flex flex-col gap-0.5">
+                            <span class="font-semibold">הורד את כל הספרייה</span>
+                            <span id="pdfAllSubtitle" class="text-[11px] text-stone-500"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- תוכן מרכזי -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 w-full flex-grow">
+        
+        <!-- אזור חיפוש וסינון (נעוץ למעלה) -->
+        <div class="bg-white/95 backdrop-blur-sm p-3 rounded-2xl shadow-sm border border-stone-200 mb-5 sticky top-20 z-20">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
+                <!-- שדה חיפוש חופשי -->
+                <div class="sm:col-span-2 lg:col-span-6 relative">
+                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                        <svg class="h-4 w-4 text-stone-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <input type="text" id="searchInput" oninput="renderLibrary()" placeholder="חפש לפי שם ספר, מחבר, חדר, קיר או מדף..." class="block w-full pr-9 pl-3 py-2 border border-stone-300 rounded-xl leading-5 bg-stone-50 placeholder-stone-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-rose-800 focus:border-rose-800 text-xs transition-colors">
+                </div>
+
+                <!-- סינון לפי חדר -->
+                <div class="lg:col-span-2">
+                    <select id="roomFilter" onchange="onRoomFilterChange()" class="block w-full py-2 px-2.5 border border-stone-300 bg-stone-50 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-rose-800 focus:border-rose-800 text-xs transition-colors">
+                        <option value>כל החדרים</option>
+                    </select>
+                </div>
+
+                <!-- סינון לפי קיר (כיוון) -->
+                <div class="lg:col-span-2">
+                    <select id="wallFilter" onchange="onWallFilterChange()" class="block w-full py-2 px-2.5 border border-stone-300 bg-stone-50 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-rose-800 focus:border-rose-800 text-xs transition-colors">
+                        <option value>כל הקירות</option>
+                    </select>
+                </div>
+
+                <!-- סינון לפי מדף -->
+                <div class="lg:col-span-2">
+                    <select id="shelfFilter" onchange="renderLibrary()" class="block w-full py-2 px-2.5 border border-stone-300 bg-stone-50 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-rose-800 focus:border-rose-800 text-xs transition-colors">
+                        <option value>כל המדפים</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- אזור תצוגת הספרים (היררכיה: חדר > קיר > מדף > ספר) -->
+        <div id="libraryContainer" class="space-y-6">
+            <!-- התוכן ייווצר דינמית באמצעות JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- חלון קופץ (Modal) להוספה/עריכה של ספר -->
+    <div id="bookModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full overflow-hidden transform transition-all">
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                <h3 class="text-lg font-bold text-slate-800" id="modalTitle">הוספת ספר חדש</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="bookForm" onsubmit="saveBook(event)" class="p-6 space-y-4">
+                <input type="hidden" id="bookId">
+                
+                <div>
+                    <label for="bookTitle" class="block text-sm font-medium text-stone-700 mb-1">שם הספר *</label>
+                    <input type="text" id="bookTitle" required placeholder="למשל: אורות התשובה" class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-800">
+                </div>
+
+                <div>
+                    <label for="bookAuthor" class="block text-sm font-medium text-stone-700 mb-1">שם המחבר *</label>
+                    <input type="text" id="bookAuthor" required placeholder="למשל: הראי&#34;ה קוק" class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-800">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label for="bookRoom" class="block text-sm font-medium text-stone-700 mb-1">חדר *</label>
+                        <input type="text" id="bookRoom" list="roomsList" required placeholder="למשל: אלחנן" class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-800">
+                        <datalist id="roomsList"></datalist>
+                    </div>
+                    <div>
+                        <label for="bookWall" class="block text-sm font-medium text-stone-700 mb-1">קיר (כיוון) *</label>
+                        <input type="text" id="bookWall" list="wallsList" required placeholder="למשל: קיר מערבי" class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-800">
+                        <datalist id="wallsList"></datalist>
+                    </div>
+                    <div>
+                        <label for="bookShelf" class="block text-sm font-medium text-stone-700 mb-1">מדף *</label>
+                        <input type="text" id="bookShelf" list="shelvesList" required placeholder="למשל: מדף 1 (תחתון)" class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-800">
+                        <datalist id="shelvesList"></datalist>
+                    </div>
+                </div>
+
+                <div class="pt-4 flex justify-end gap-3">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-xl font-medium transition-colors">
+                        ביטול
+                    </button>
+                    <button type="submit" class="px-5 py-2 text-white bg-rose-900 hover:bg-rose-950 rounded-xl font-medium shadow-sm transition-colors">
+                        שמור ספר
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- חלון אישור מחיקת ספר -->
+    <div id="deleteModal" class="fixed inset-0 bg-stone-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full overflow-hidden transform transition-all">
+            <div class="p-6 text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-rose-100 text-rose-800 mb-4">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-stone-800 mb-2">האם אתה בטוח?</h3>
+                <p class="text-sm text-stone-600 mb-6">
+                    האם למחוק את הספר <span id="deleteBookTitle" class="font-bold text-stone-800"></span> מהספרייה?
+                </p>
+                <div class="flex justify-center gap-3">
+                    <button type="button" onclick="closeDeleteModal()" class="flex-1 px-4 py-2 text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-xl font-medium transition-colors text-sm">
+                        ביטול
+                    </button>
+                    <button type="button" onclick="confirmDeleteBook()" class="flex-1 px-4 py-2 text-white bg-rose-800 hover:bg-rose-900 rounded-xl font-medium shadow-sm transition-colors text-sm">
+                        כן, מחק
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- הודעת Toast קטנה במקום alert -->
+    <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-stone-800 text-white px-5 py-2.5 rounded-full shadow-lg text-sm font-medium opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        פעולה בוצעה בהצלחה
+    </div>
+
+    <!-- כפתור חזרה למעלה (פינה ימנית תחתונה) -->
+    <button id="backToTopBtn" onclick="scrollToTop()" title="חזרה למעלה" class="fixed bottom-5 right-5 bg-rose-900 hover:bg-rose-950 text-white p-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-40 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
+    <script>
+        // נתוני הספרים שנסרקו מהתמונות (חדר אלחנן - קיר מערבי)
+        const defaultBooks = [
+            // === אלחנן > קיר מערבי > מדף 1 (תחתון) ===
+            { id: 'el-w-1-01', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'משלי החפץ חיים', author: 'יעקב קאפח' },
+            { id: 'el-w-1-02', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'משלי החפץ חיים השלם', author: 'דוד זריצקי' },
+            { id: 'el-w-1-03', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'פירושי החפץ חיים על סידור התפלה', author: 'החפץ חיים (רבי ישראל מאיר הכהן)' },
+            { id: 'el-w-1-04', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'צדקת הצדיק המלא', author: 'רבי צדוק הכהן מלובלין' },
+            { id: 'el-w-1-05', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'חפץ חיים ושמירת הלשון', author: 'החפץ חיים' },
+            { id: 'el-w-1-06', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'ספר המצוות הקצר', author: 'החפץ חיים' },
+            { id: 'el-w-1-07', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'החפץ חיים על שבת ומועדים', author: 'החפץ חיים' },
+            { id: 'el-w-1-08', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מסכת אבות עם פירושי החפץ חיים', author: 'החפץ חיים' },
+            { id: 'el-w-1-09', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מסכת אבות עם פירוש תפארת ציון', author: 'לא צוין' },
+            { id: 'el-w-1-10', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מסכת אבות', author: 'פ. קהתי' },
+            { id: 'el-w-1-11', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'לשון של זהירות (מונח מעל)', author: 'לא צוין' },
+            { id: 'el-w-1-12', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'עבודת הקודש / הראי"ה קוק', author: 'הרב אברהם יצחק הכהן קוק' },
+            { id: 'el-w-1-13', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'פירושי רבינו יונה - מסכת אבות', author: 'רבינו יונה גירונדי' },
+            { id: 'el-w-1-14', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'ספרי מהר"ל - חידושי אגדות ד', author: 'המהר"ל מפראג' },
+            { id: 'el-w-1-15', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'ספרי מהר"ל - נתיבות עולם א', author: 'המהר"ל מפראג' },
+            { id: 'el-w-1-16', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'ספר המידות (מונח מעל)', author: 'רבי נחמן מברסלב' },
+            { id: 'el-w-1-17', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'אורות התשובה', author: 'הראי"ה קוק' },
+            { id: 'el-w-1-18', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'כתבי הרב אלקלעי - כרך א', author: 'יצחק רפאל (עורך)' },
+            { id: 'el-w-1-19', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'כתבי הרב אלקלעי - כרך ב', author: 'יצחק רפאל (עורך)' },
+            { id: 'el-w-1-20', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'נוטע - חוברת ט (2009)', author: 'כתב עת' },
+            { id: 'el-w-1-21', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'האיש נגד הזרם', author: 'שמואל אבידור הכהן' },
+            { id: 'el-w-1-22', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מסילת ישרים (קטן)', author: 'הרמח"ל' },
+            { id: 'el-w-1-23', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'ספר משך חכמה על התורה', author: 'רבי מאיר שמחה הכהן מדווינסק' },
+            { id: 'el-w-1-24', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'ספרי מהר"ל - נתיבות עולם ב', author: 'המהר"ל מפראג' },
+            { id: 'el-w-1-25', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מאמרי הראי"ה', author: 'הראי"ה קוק' },
+            { id: 'el-w-1-26', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מי מרום', author: 'הרב יעקב משה חרל"פ' },
+            { id: 'el-w-1-27', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מוסר אביך', author: 'הראי"ה קוק' },
+            { id: 'el-w-1-28', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'עולת ראי"ה א (כריכה כחולה)', author: 'הראי"ה קוק' },
+            { id: 'el-w-1-29', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'לקראת כלה', author: 'אמונה אלון' },
+            { id: 'el-w-1-30', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'צדיק יסוד עולם', author: 'שמחה רז' },
+            { id: 'el-w-1-31', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'עד מאה ועשרים פלוס (AD 120 Plus)', author: 'לא צוין' },
+            { id: 'el-w-1-32', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'אוצר ראשי תיבות', author: 'לא צוין' },
+            { id: 'el-w-1-33', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מדריך המיקוד מהדורה 11 תש"ע', author: 'דואר ישראל' },
+            { id: 'el-w-1-34', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'השטרות והמטבעות של ישראל', author: 'בנק ישראל' },
+            { id: 'el-w-1-35', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'The Spice of Torah - Gematria', author: 'G. Locks' },
+            { id: 'el-w-1-36', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'תורה נביאים כתובים (The Jerusalem Bible)', author: 'הוצאת קורן' },
+            { id: 'el-w-1-37', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'קונקורדנציה חדשה לתורה נביאים וכתובים א-ב', author: 'אברהם אבן-שושן' },
+            { id: 'el-w-1-38', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מקרא וארכיאולוגיה', author: 'לא צוין' },
+
+            // === אלחנן > קיר מערבי > מדף 2 (אמצעי) ===
+            { id: 'el-w-2-01', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'People and Places on Banknotes of Israel', author: 'Yigal Arkin' },
+            { id: 'el-w-2-02', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'מסילת ישרים', author: 'הרמח"ל' },
+            { id: 'el-w-2-03', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'מחצית הדורות', author: 'יהושע כנפי' },
+            { id: 'el-w-2-04', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'יפיית מלכות וזמירות', author: 'יהושע בכרך' },
+            { id: 'el-w-2-05', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אמה של מלכות', author: 'יהושע בכרך' },
+            { id: 'el-w-2-06', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'יונה בן-אמתי ואליהו', author: 'יהושע בכרך' },
+            { id: 'el-w-2-07', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'יונה, ישראל ואומות העולם', author: 'בן-ציון קריגר' },
+            { id: 'el-w-2-08', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שיחות לראש השנה', author: 'לא צוין' },
+            { id: 'el-w-2-09', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שיח נחמן', author: 'לא צוין' },
+            { id: 'el-w-2-10', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'איכות הסביבה', author: 'פרופ\' נחום רקובר' },
+            { id: 'el-w-2-11', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'כתרים חמישה', author: 'דן בארי' },
+            { id: 'el-w-2-12', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'מרגליות הים - סנהדרין', author: 'הרב ראובן מרגליות' },
+            { id: 'el-w-2-13', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'חזון ישראל', author: 'לא צוין' },
+            { id: 'el-w-2-14', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'המדינה היהודית', author: 'האם מדינת ישראל...' },
+            { id: 'el-w-2-15', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'להלכות צבור', author: 'לא צוין' },
+            { id: 'el-w-2-16', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'ספר פרי צדיק - כרך ב', author: 'רבי צדוק הכהן מלובלין' },
+            { id: 'el-w-2-17', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אנציקלופדיה הלכתית רפואית (כרך לדוגמה)', author: 'פרופ\' אברהם שטינברג' },
+            { id: 'el-w-2-18', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'מצוה ולב', author: 'הרב א. בר-שאול' },
+            { id: 'el-w-2-19', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שיעורים ודפים', author: 'לא צוין' },
+            { id: 'el-w-2-20', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שלום לציון', author: 'רבי יצחק יוסף / לא צוין' },
+            { id: 'el-w-2-21', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'רבי יהודה הלוי - ספר הכוזרי', author: 'רבי יהודה הלוי' },
+            { id: 'el-w-2-22', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'ילקוט לקח טוב', author: 'לא צוין' },
+            { id: 'el-w-2-23', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'בת עין', author: 'רבי אברהם דב מאבריטש' },
+            { id: 'el-w-2-24', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'ש. הכהן אבידור / האיש נגד הזרם', author: 'שמואל אבידור הכהן' },
+            { id: 'el-w-2-25', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שיחות הראי"ה', author: 'הרב משה צבי נריה' },
+            { id: 'el-w-2-26', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'מועדי הראי"ה', author: 'הרב משה צבי נריה' },
+            { id: 'el-w-2-27', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'עולת ראיה - כרך ב', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-28', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'עולת ראיה - כרך א', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-29', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'מוסר אביך', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-30', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'ראש מילין', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-31', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אורות התשובה (ירוק)', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-32', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'מאמרי הראי"ה ב', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-33', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אגרות הראי"ה - כרך ג', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-34', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אגרות הראי"ה - כרך ב', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-35', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אגרות הראי"ה - כרך א', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-36', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אורות הקודש - כרך א', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-37', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שלמה אבינר - על דגלו', author: 'הרב שלמה אבינר' },
+            { id: 'el-w-2-38', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'רפול סיפור של חייל', author: 'רפאל איתן' },
+            { id: 'el-w-2-39', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'החינוך הטבעי', author: 'הרב שלמה אבינר' },
+            { id: 'el-w-2-40', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אוצרות החסידות והקבלה', author: 'לא צוין' },
+            { id: 'el-w-2-41', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'עולת ראיה - כרך ב (כחול)', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-42', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'טוב ראי - ברכות', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-43', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אורות האמונה', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-44', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שבת הארץ עם תוספת שבת - ב', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-45', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שבת הארץ עם תוספת שבת - א', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-46', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שמונה קבצים (א-ח)', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-47', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'משפט כהן', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-48', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אור נתיבתי', author: 'הרב צבי יהודה הכהן קוק' },
+            { id: 'el-w-2-49', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'כסף מספר - אישים ואתרים בשטרות ישראל (מונח מעל)', author: 'יגאל ארקין' }
+        ];
+
+        // טעינת הספרים מהזיכרון המקומי או שימוש בברירת המחדל (v3 - כל 87 הספרים בחדר אלחנן)
+        let books = JSON.parse(localStorage.getItem('myHomeLibrary_v3')) || defaultBooks;
+
+        // שמירה בזיכרון המקומי
+        function persistData() {
+            localStorage.setItem('myHomeLibrary_v3', JSON.stringify(books));
+            updateFilters();
+            updateStats();
+            renderLibrary();
+        }
+
+        // הצגת הודעה זמנית למשתמש
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
+
+        // עדכון הסטטיסטיקה בראש העמוד
+        function updateStats() {
+            const roomsCount = new Set(books.map(b => b.room)).size;
+            const wallsCount = new Set(books.map(b => `${b.room}-${b.wall || ''}`)).size;
+            const shelvesCount = new Set(books.map(b => `${b.room}-${b.wall || ''}-${b.shelf}`)).size;
+            document.getElementById('statsText').textContent = 
+                `${books.length} ספרים • ${roomsCount} חדרים • ${wallsCount} קירות • ${shelvesCount} מדפים`;
+        }
+
+        // עדכון תפריטי הסינון והשלמה אוטומטית (Datalists)
+        function updateFilters() {
+            const roomFilter = document.getElementById('roomFilter');
+            const wallFilter = document.getElementById('wallFilter');
+            const shelfFilter = document.getElementById('shelfFilter');
+            const roomsList = document.getElementById('roomsList');
+            const wallsList = document.getElementById('wallsList');
+            const shelvesList = document.getElementById('shelvesList');
+
+            const currentRoom = roomFilter.value;
+            const currentWall = wallFilter.value;
+            const currentShelf = shelfFilter.value;
+
+            const uniqueRooms = [...new Set(books.map(b => b.room))].sort();
+            
+            // עדכון סינון חדרים
+            roomFilter.innerHTML = '<option value="">כל החדרים</option>';
+            roomsList.innerHTML = '';
+            uniqueRooms.forEach(room => {
+                roomFilter.innerHTML += `<option value="${escapeHtml(room)}" ${room === currentRoom ? 'selected' : ''}>${escapeHtml(room)}</option>`;
+                roomsList.innerHTML += `<option value="${escapeHtml(room)}">`;
+            });
+
+            // עדכון סינון קירות (לפי החדר שנבחר אם יש כזה)
+            const filteredBooksForWalls = currentRoom ? books.filter(b => b.room === currentRoom) : books;
+            const uniqueWalls = [...new Set(filteredBooksForWalls.map(b => b.wall || 'כללי'))].sort();
+
+            wallFilter.innerHTML = '<option value="">כל הקירות</option>';
+            wallsList.innerHTML = '';
+            uniqueWalls.forEach(wall => {
+                wallFilter.innerHTML += `<option value="${escapeHtml(wall)}" ${wall === currentWall ? 'selected' : ''}>${escapeHtml(wall)}</option>`;
+                wallsList.innerHTML += `<option value="${escapeHtml(wall)}">`;
+            });
+
+            // עדכון סינון מדפים (לפי החדר והקיר שנבחרו)
+            const filteredBooksForShelves = filteredBooksForWalls.filter(b => !currentWall || (b.wall || 'כללי') === currentWall);
+            const uniqueShelves = [...new Set(filteredBooksForShelves.map(b => b.shelf))].sort();
+
+            shelfFilter.innerHTML = '<option value="">כל המדפים</option>';
+            shelvesList.innerHTML = '';
+            uniqueShelves.forEach(shelf => {
+                shelfFilter.innerHTML += `<option value="${escapeHtml(shelf)}" ${shelf === currentShelf ? 'selected' : ''}>${escapeHtml(shelf)}</option>`;
+                shelvesList.innerHTML += `<option value="${escapeHtml(shelf)}">`;
+            });
+        }
+
+        function onRoomFilterChange() {
+            document.getElementById('wallFilter').value = '';
+            document.getElementById('shelfFilter').value = '';
+            updateFilters();
+            renderLibrary();
+        }
+
+        function onWallFilterChange() {
+            document.getElementById('shelfFilter').value = '';
+            updateFilters();
+            renderLibrary();
+        }
+
+        // קבלת הספרים לפי הסינון והחיפוש הפעילים
+        function getFilteredBooks() {
+            const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+            const roomFilter = document.getElementById('roomFilter').value;
+            const wallFilter = document.getElementById('wallFilter').value;
+            const shelfFilter = document.getElementById('shelfFilter').value;
+
+            return books.filter(book => {
+                const bookWall = book.wall || 'כללי';
+                const matchesRoom = !roomFilter || book.room === roomFilter;
+                const matchesWall = !wallFilter || bookWall === wallFilter;
+                const matchesShelf = !shelfFilter || book.shelf === shelfFilter;
+                const matchesSearch = !searchQuery || 
+                    book.title.toLowerCase().includes(searchQuery) ||
+                    book.author.toLowerCase().includes(searchQuery) ||
+                    book.room.toLowerCase().includes(searchQuery) ||
+                    bookWall.toLowerCase().includes(searchQuery) ||
+                    book.shelf.toLowerCase().includes(searchQuery);
+                return matchesRoom && matchesWall && matchesShelf && matchesSearch;
+            });
+        }
+
+        function getActiveFilterDescription() {
+            const searchQuery = document.getElementById('searchInput').value.trim();
+            const roomFilter = document.getElementById('roomFilter').value;
+            const wallFilter = document.getElementById('wallFilter').value;
+            const shelfFilter = document.getElementById('shelfFilter').value;
+            const parts = [roomFilter, wallFilter, shelfFilter].filter(Boolean);
+            if (searchQuery) parts.push(`חיפוש: "${searchQuery}"`);
+            return parts.join(' • ');
+        }
+
+        // רינדור הספרייה בהיררכיה: חדר > קיר (כיוון) > מדף > ספרים
+        function renderLibrary() {
+            const container = document.getElementById('libraryContainer');
+            const filtered = getFilteredBooks();
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 bg-white rounded-2xl border border-slate-200 border-dashed">
+                        <svg class="mx-auto h-12 w-12 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                        <h3 class="mt-2 text-sm font-medium text-slate-900">לא נמצאו ספרים</h3>
+                        <p class="mt-1 text-sm text-slate-500">נסה לשנות את החיפוש או הוסף ספר חדש לספרייה.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // קיבוץ לפי חדר -> קיר -> מדף
+            const grouped = {};
+            filtered.forEach(book => {
+                const wall = book.wall || 'כללי';
+                if (!grouped[book.room]) grouped[book.room] = {};
+                if (!grouped[book.room][wall]) grouped[book.room][wall] = {};
+                if (!grouped[book.room][wall][book.shelf]) grouped[book.room][wall][book.shelf] = [];
+                grouped[book.room][wall][book.shelf].push(book);
+            });
+
+            let html = '';
+            // מיון חדרים אלפביתי
+            Object.keys(grouped).sort().forEach(room => {
+                const walls = grouped[room];
+                const roomBookCount = Object.values(walls).reduce((acc, shelves) => 
+                    acc + Object.values(shelves).reduce((sAcc, arr) => sAcc + arr.length, 0), 0);
+
+                html += `
+                    <section class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+                        <!-- כותרת החדר -->
+                        <div class="bg-rose-950 text-white px-5 py-3.5 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-300"></span>
+                                <h2 class="text-lg font-bold">חדר: ${escapeHtml(room)}</h2>
+                            </div>
+                            <span class="text-xs font-medium bg-rose-800/60 text-rose-100 border border-rose-700/60 px-2.5 py-1 rounded-full">
+                                ${roomBookCount} ספרים
+                            </span>
+                        </div>
+                        
+                        <!-- רשימת הקירות בחדר -->
+                        <div class="divide-y divide-stone-200">
+                `;
+
+                Object.keys(walls).sort().forEach(wall => {
+                    const shelves = walls[wall];
+                    const wallBookCount = Object.values(shelves).reduce((acc, arr) => acc + arr.length, 0);
+
+                    html += `
+                        <div>
+                            <!-- כותרת הקיר (כיוון) -->
+                            <div class="bg-stone-100/80 px-5 py-2.5 border-b border-stone-200 flex items-center justify-between">
+                                <div class="flex items-center gap-2 text-stone-700 font-bold text-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-rose-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    <span>${escapeHtml(wall)}</span>
+                                </div>
+                                <span class="text-xs text-stone-500">${wallBookCount} ספרים</span>
+                            </div>
+
+                            <!-- רשימת המדפים בקיר -->
+                            <div class="divide-y divide-stone-100">
+                    `;
+
+                    Object.keys(shelves).sort().forEach(shelf => {
+                        const shelfBooks = shelves[shelf];
+                        html += `
+                            <div class="p-5">
+                                <!-- כותרת המדף -->
+                                <div class="flex items-center gap-2 mb-3 text-sm font-semibold text-rose-900 bg-rose-50/80 inline-flex px-3 py-1 rounded-lg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                                    </svg>
+                                    <span>${escapeHtml(shelf)}</span>
+                                    <span class="text-rose-500 font-normal text-xs">(${shelfBooks.length})</span>
+                                </div>
+
+                                <!-- כרטיסיות הספרים במדף -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        `;
+
+                        shelfBooks.sort((a, b) => a.title.localeCompare(b.title)).forEach(book => {
+                            html += `
+                                <div class="group flex items-start justify-between p-2.5 rounded-xl border border-stone-200/70 bg-stone-50/60 hover:bg-rose-50/40 hover:border-rose-200 transition-colors">
+                                    <div class="min-w-0 flex-1 pl-2">
+                                        <h4 class="font-bold text-stone-800 text-xs truncate" title="${escapeHtml(book.title)}">${escapeHtml(book.title)}</h4>
+                                        <p class="text-[11px] text-stone-500 mt-0.5 truncate" title="${escapeHtml(book.author)}">${escapeHtml(book.author)}</p>
+                                    </div>
+                                    <div class="flex items-center gap-1 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <button onclick="openEditModal('${book.id}')" title="ערוך ספר" class="p-1.5 text-stone-400 hover:text-rose-900 hover:bg-rose-100 rounded-lg transition-colors">
+                                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                            </svg>
+                                        </button>
+                                        <button onclick="openDeleteModal('${book.id}')" title="מחק ספר" class="p-1.5 text-stone-400 hover:text-red-700 hover:bg-red-100 rounded-lg transition-colors">
+                                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                        });
+
+                        html += `
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    html += `
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </section>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // פתיחת חלון הוספה
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = 'הוספת ספר חדש';
+            document.getElementById('bookForm').reset();
+            document.getElementById('bookId').value = '';
+            const modal = document.getElementById('bookModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('bookTitle').focus();
+        }
+
+        // פתיחת חלון עריכה
+        function openEditModal(id) {
+            const book = books.find(b => b.id === id);
+            if (!book) return;
+            document.getElementById('modalTitle').textContent = 'עריכת פרטי ספר';
+            document.getElementById('bookId').value = book.id;
+            document.getElementById('bookTitle').value = book.title;
+            document.getElementById('bookAuthor').value = book.author;
+            document.getElementById('bookRoom').value = book.room;
+            document.getElementById('bookWall').value = book.wall || 'כללי';
+            document.getElementById('bookShelf').value = book.shelf;
+            const modal = document.getElementById('bookModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // סגירת חלון
+        function closeModal() {
+            const modal = document.getElementById('bookModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // שמירת ספר (חדש או ערוך)
+        function saveBook(event) {
+            event.preventDefault();
+            const id = document.getElementById('bookId').value;
+            const title = document.getElementById('bookTitle').value.trim();
+            const author = document.getElementById('bookAuthor').value.trim();
+            const room = document.getElementById('bookRoom').value.trim();
+            const wall = document.getElementById('bookWall').value.trim();
+            const shelf = document.getElementById('bookShelf').value.trim();
+
+            if (id) {
+                const index = books.findIndex(b => b.id === id);
+                if (index !== -1) {
+                    books[index] = { id, title, author, room, wall, shelf };
+                    showToast('הספר עודכן בהצלחה');
+                }
+            } else {
+                const newBook = {
+                    id: Date.now().toString(),
+                    title,
+                    author,
+                    room,
+                    wall,
+                    shelf
+                };
+                books.push(newBook);
+                showToast('הספר נוסף לספרייה');
+            }
+
+            closeModal();
+            persistData();
+        }
+
+        // אישור ומחיקת ספר
+        let pendingDeleteBookId = null;
+
+        function openDeleteModal(id) {
+            const book = books.find(b => b.id === id);
+            if (!book) return;
+            pendingDeleteBookId = id;
+            document.getElementById('deleteBookTitle').textContent = `"${book.title}"`;
+            const modal = document.getElementById('deleteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteBookId = null;
+            const modal = document.getElementById('deleteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmDeleteBook() {
+            if (!pendingDeleteBookId) return;
+            books = books.filter(b => b.id !== pendingDeleteBookId);
+            closeDeleteModal();
+            showToast('הספר הוסר מהספרייה');
+            persistData();
+        }
+
+        // ייצוא נתונים לקובץ JSON
+        function exportData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(books, null, 2));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", "home_library_backup.json");
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+            showToast('קובץ הגיבוי הורד בהצלחה');
+        }
+
+        // מיון ספרים לפי א"ב עברי, כאשר ספרים לועזיים מופיעים בסוף
+        function sortBooksHebrewFirst(list) {
+            const isHebrew = (str) => /^[\u0590-\u05FF]/.test((str || '').trim());
+            return [...list].sort((a, b) => {
+                const aHeb = isHebrew(a.title);
+                const bHeb = isHebrew(b.title);
+                if (aHeb && !bHeb) return -1;
+                if (!aHeb && bHeb) return 1;
+                if (aHeb && bHeb) {
+                    return a.title.trim().localeCompare(b.title.trim(), 'he');
+                }
+                return a.title.trim().localeCompare(b.title.trim(), 'en', { sensitivity: 'base' });
+            });
+        }
+
+        // טיפול בלחיצה על כפתור PDF (תפריט בחירה כשיש סינון פעיל, או הורדה ישירה של הכל)
+        function handlePdfButtonClick(event) {
+            event.stopPropagation();
+            const filterDesc = getActiveFilterDescription();
+            const menu = document.getElementById('pdfMenu');
+
+            if (!filterDesc) {
+                exportPDF(false);
+                return;
+            }
+
+            const filteredCount = getFilteredBooks().length;
+            document.getElementById('pdfFilteredSubtitle').textContent = `${filterDesc} (${filteredCount} ספרים)`;
+            document.getElementById('pdfAllSubtitle').textContent = `${books.length} ספרים בכל החדרים`;
+            menu.classList.toggle('hidden');
+        }
+
+        function closePdfMenu() {
+            const menu = document.getElementById('pdfMenu');
+            if (menu) menu.classList.add('hidden');
+        }
+
+        document.addEventListener('click', function(event) {
+            const wrapper = document.getElementById('pdfDropdownWrapper');
+            if (wrapper && !wrapper.contains(event.target)) {
+                closePdfMenu();
+            }
+        });
+
+        // הורדת טבלת ספרים מסודרת לפי א"ב כקובץ PDF (רינדור טבעי ב-Canvas למניעת חיבור מילים בעברית)
+        async function exportPDF(filteredOnly = false) {
+            if (typeof html2pdf === 'undefined' && !(window.jspdf && window.jspdf.jsPDF) && typeof window.jsPDF === 'undefined') {
+                showToast('שגיאה בטעינת ספריית ה-PDF');
+                return;
+            }
+
+            const sourceBooks = filteredOnly ? getFilteredBooks() : books;
+            if (sourceBooks.length === 0) {
+                showToast('אין ספרים להורדה בסינון הנוכחי');
+                return;
+            }
+
+            showToast('מכין קובץ PDF...');
+            if (document.fonts && document.fonts.ready) {
+                try { await document.fonts.ready; } catch (e) {}
+            }
+
+            const filterDesc = filteredOnly ? getActiveFilterDescription() : '';
+            const sorted = sortBooksHebrewFirst(sourceBooks);
+            const today = new Date().toLocaleDateString('he-IL');
+            const headingTitle = filterDesc
+                ? `הספרייה הביתית שלי — ${filterDesc}`
+                : 'הספרייה הביתית שלי — רשימת ספרים לפי א"ב';
+
+            const W = 794;
+            const H = 1123;
+            const SCALE = 2;
+            const marginX = 36;
+            const marginTop = 36;
+            const marginBottom = 38;
+            const contentW = W - marginX * 2;
+            const headerRowH = 28;
+            const lineH = 15;
+            const cellPadY = 7;
+
+            const cols = [
+                { key: 'num', label: '#', width: 36, align: 'center', fontSize: 10.5, color: '#64748b' },
+                { key: 'title', label: 'שם הספר', width: 236, align: 'right', bold: true, fontSize: 11.5, color: '#0f172a' },
+                { key: 'author', label: 'מחבר', width: 170, align: 'right', fontSize: 10.5, color: '#475569' },
+                { key: 'room', label: 'חדר', width: 90, align: 'right', fontSize: 10.5, color: '#1e293b' },
+                { key: 'wall', label: 'קיר', width: 80, align: 'right', fontSize: 10.5, color: '#1e293b' },
+                { key: 'shelf', label: 'מדף', width: 110, align: 'right', fontSize: 10.5, color: '#1e293b' }
+            ];
+
+            function wrapCanvasText(ctx, text, maxW) {
+                const str = String(text || '').trim();
+                if (!str) return [''];
+                const words = str.split(/\s+/);
+                const lines = [];
+                let line = words[0];
+                for (let i = 1; i < words.length; i++) {
+                    const test = line + ' ' + words[i];
+                    if (ctx.measureText(test).width <= maxW) {
+                        line = test;
+                    } else {
+                        lines.push(line);
+                        line = words[i];
+                    }
+                }
+                lines.push(line);
+                return lines;
+            }
+
+            function createPageCanvas() {
+                const c = document.createElement('canvas');
+                c.width = W * SCALE;
+                c.height = H * SCALE;
+                const ctx = c.getContext('2d');
+                ctx.scale(SCALE, SCALE);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, W, H);
+                return { canvas: c, ctx };
+            }
+
+            function drawReportHeader(ctx) {
+                const rightX = W - marginX;
+                const leftX = marginX;
+                ctx.save();
+                ctx.direction = 'rtl';
+                ctx.textBaseline = 'alphabetic';
+
+                ctx.font = '700 17px "Heebo", Arial, sans-serif';
+                ctx.fillStyle = '#1e293b';
+                ctx.textAlign = 'right';
+                ctx.fillText(headingTitle, rightX, marginTop + 18);
+
+                ctx.font = '400 10.5px "Heebo", Arial, sans-serif';
+                ctx.fillStyle = '#64748b';
+                ctx.textAlign = 'left';
+                ctx.fillText(`${sorted.length} ספרים • ${today}`, leftX, marginTop + 18);
+
+                ctx.strokeStyle = '#881337';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(leftX, marginTop + 28);
+                ctx.lineTo(rightX, marginTop + 28);
+                ctx.stroke();
+                ctx.restore();
+                return marginTop + 40;
+            }
+
+            function drawTableHeader(ctx, y) {
+                let xRight = W - marginX;
+                ctx.save();
+                ctx.fillStyle = '#fff1f2';
+                ctx.fillRect(marginX, y, contentW, headerRowH);
+                ctx.strokeStyle = '#d6d3d1';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(marginX, y, contentW, headerRowH);
+
+                ctx.font = '700 11px "Heebo", Arial, sans-serif';
+                ctx.fillStyle = '#4c0519';
+                ctx.textBaseline = 'middle';
+                ctx.direction = 'rtl';
+
+                cols.forEach((col, i) => {
+                    if (i > 0) {
+                        ctx.beginPath();
+                        ctx.moveTo(xRight, y);
+                        ctx.lineTo(xRight, y + headerRowH);
+                        ctx.stroke();
+                    }
+                    if (col.align === 'center') {
+                        ctx.textAlign = 'center';
+                        ctx.fillText(col.label, xRight - col.width / 2, y + headerRowH / 2);
+                    } else {
+                        ctx.textAlign = 'right';
+                        ctx.fillText(col.label, xRight - 8, y + headerRowH / 2);
+                    }
+                    xRight -= col.width;
+                });
+                ctx.restore();
+                return y + headerRowH;
+            }
+
+            const pages = [];
+            let current = createPageCanvas();
+            let y = drawReportHeader(current.ctx);
+            y = drawTableHeader(current.ctx, y);
+
+            const maxRowBottom = H - marginBottom - 20;
+
+            sorted.forEach((book, idx) => {
+                const rowData = {
+                    num: String(idx + 1),
+                    title: book.title || '',
+                    author: book.author || '',
+                    room: book.room || '',
+                    wall: (book.wall || 'כללי').replace(/^קיר\s+/, ''),
+                    shelf: book.shelf || ''
+                };
+
+                const wrappedCols = cols.map(col => {
+                    current.ctx.font = `${col.bold ? '700' : '400'} ${col.fontSize}px "Heebo", Arial, sans-serif`;
+                    return wrapCanvasText(current.ctx, rowData[col.key], col.width - 16);
+                });
+                const maxLines = Math.max(...wrappedCols.map(lines => lines.length));
+                const rowH = Math.max(24, maxLines * lineH + cellPadY * 2);
+
+                if (y + rowH > maxRowBottom) {
+                    pages.push(current);
+                    current = createPageCanvas();
+                    y = drawTableHeader(current.ctx, marginTop);
+                }
+
+                const ctx = current.ctx;
+                ctx.save();
+                ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
+                ctx.fillRect(marginX, y, contentW, rowH);
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(marginX, y, contentW, rowH);
+
+                let xRight = W - marginX;
+                cols.forEach((col, cIdx) => {
+                    if (cIdx > 0) {
+                        ctx.beginPath();
+                        ctx.moveTo(xRight, y);
+                        ctx.lineTo(xRight, y + rowH);
+                        ctx.stroke();
+                    }
+                    const lines = wrappedCols[cIdx];
+                    const totalTextH = lines.length * lineH;
+                    const startY = y + (rowH - totalTextH) / 2 + lineH / 2;
+
+                    ctx.font = `${col.bold ? '700' : '400'} ${col.fontSize}px "Heebo", Arial, sans-serif`;
+                    ctx.fillStyle = col.color;
+                    ctx.textBaseline = 'middle';
+
+                    lines.forEach((lineText, lIdx) => {
+                        const hasHebrew = /[\u0590-\u05FF]/.test(lineText);
+                        ctx.direction = hasHebrew ? 'rtl' : 'ltr';
+                        const lineY = startY + lIdx * lineH;
+                        if (col.align === 'center') {
+                            ctx.textAlign = 'center';
+                            ctx.fillText(lineText, xRight - col.width / 2, lineY);
+                        } else {
+                            ctx.textAlign = 'right';
+                            ctx.fillText(lineText, xRight - 8, lineY);
+                        }
+                    });
+                    xRight -= col.width;
+                });
+                ctx.restore();
+                y += rowH;
+            });
+
+            pages.push(current);
+
+            // הוספת מספרי עמודים בתחתית כל עמוד
+            const totalPages = pages.length;
+            pages.forEach((page, pIdx) => {
+                const ctx = page.ctx;
+                ctx.save();
+                ctx.direction = 'rtl';
+                ctx.font = '400 10px "Heebo", Arial, sans-serif';
+                ctx.fillStyle = '#94a3b8';
+                ctx.textAlign = 'center';
+                ctx.fillText(`עמוד ${pIdx + 1} מתוך ${totalPages}`, W / 2, H - 18);
+                ctx.restore();
+            });
+
+            const filename = filteredOnly ? 'home_library_filtered_az.pdf' : 'home_library_books_az.pdf';
+            const JsPdfCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+
+            if (JsPdfCtor) {
+                const doc = new JsPdfCtor({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+                pages.forEach((page, pIdx) => {
+                    if (pIdx > 0) doc.addPage();
+                    const imgData = page.canvas.toDataURL('image/jpeg', 0.96);
+                    doc.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+                });
+                doc.save(filename);
+                showToast('קובץ ה-PDF הורד בהצלחה');
+                return;
+            }
+
+            const wrapper = document.createElement('div');
+            wrapper.style.margin = '0';
+            wrapper.style.padding = '0';
+            pages.forEach((page, pIdx) => {
+                const img = document.createElement('img');
+                img.src = page.canvas.toDataURL('image/jpeg', 0.96);
+                img.style.width = '210mm';
+                img.style.height = '297mm';
+                img.style.display = 'block';
+                if (pIdx < pages.length - 1) {
+                    img.style.pageBreakAfter = 'always';
+                }
+                wrapper.appendChild(img);
+            });
+
+            html2pdf().set({
+                margin: 0,
+                filename,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 1, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).from(wrapper).save().then(() => {
+                showToast('קובץ ה-PDF הורד בהצלחה');
+            });
+        }
+
+        // פונקציית עזר למניעת XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // גלילה חלקה למעלה
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // הצגה/הסתרה של כפתור חזרה למעלה לפי הגלילה
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('backToTopBtn');
+            if (window.scrollY > 250) {
+                btn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                btn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+
+        // אתחול ראשוני
+        window.onload = function() {
+            updateFilters();
+            updateStats();
+            renderLibrary();
+        };
+    </script>
+
+</body></html>
