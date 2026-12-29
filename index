@@ -2,7 +2,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>הספרייה הביתית שלי</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 64 64&#39;%3E%3Crect width=&#39;64&#39; height=&#39;64&#39; rx=&#39;14&#39; fill=&#39;%234f46e5&#39;/%3E%3Cpath d=&#39;M16 19c5 0 11 1.8 16 5.2C37 20.8 43 19 48 19v26c-5 0-11 1.8-16 5-5-3.2-11-5-16-5V19z&#39; fill=&#39;%23ffffff&#39;/%3E%3Cpath d=&#39;M32 24.2V50&#39; stroke=&#39;%234f46e5&#39; stroke-width=&#39;2.5&#39; stroke-linecap=&#39;round&#39;/%3E%3Cpath d=&#39;M21 26h6M21 32h6M37 26h6M37 32h6&#39; stroke=&#39;%23c7d2fe&#39; stroke-width=&#39;2.2&#39; stroke-linecap=&#39;round&#39;/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 64 64&#39;%3E%3Crect width=&#39;64&#39; height=&#39;64&#39; rx=&#39;14&#39; fill=&#39;%23881337&#39;/%3E%3Cpath d=&#39;M16 19c5 0 11 1.8 16 5.2C37 20.8 43 19 48 19v26c-5 0-11 1.8-16 5-5-3.2-11-5-16-5V19z&#39; fill=&#39;%23ffffff&#39;/%3E%3Cpath d=&#39;M32 24.2V50&#39; stroke=&#39;%23881337&#39; stroke-width=&#39;2.5&#39; stroke-linecap=&#39;round&#39;/%3E%3Cpath d=&#39;M21 26h6M21 32h6M37 26h6M37 32h6&#39; stroke=&#39;%23fecdd3&#39; stroke-width=&#39;2.2&#39; stroke-linecap=&#39;round&#39;/%3E%3C/svg%3E">
     <!-- טעינת Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- טעינת גופן Heebo המותאם לעברית -->
@@ -12,16 +12,16 @@
     <style>
         body {
             font-family: 'Heebo', sans-serif;
-            background-color: #f6f4ef;
+            background-color: #f6f3f2;
             background-image:
-                radial-gradient(at 15% 10%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
-                radial-gradient(at 85% 90%, rgba(217, 119, 6, 0.07) 0px, transparent 50%),
+                radial-gradient(at 15% 10%, rgba(136, 19, 55, 0.07) 0px, transparent 50%),
+                radial-gradient(at 85% 90%, rgba(120, 113, 108, 0.08) 0px, transparent 50%),
                 repeating-linear-gradient(
                     0deg,
                     transparent,
                     transparent 31px,
-                    rgba(148, 163, 184, 0.12) 31px,
-                    rgba(148, 163, 184, 0.12) 32px
+                    rgba(168, 162, 158, 0.12) 31px,
+                    rgba(168, 162, 158, 0.12) 32px
                 );
             background-attachment: fixed;
             font-size: 13.5px;
@@ -31,58 +31,58 @@
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: #f5f5f4;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: #d6d3d1;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+            background: #a8a29e;
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+<body class="text-stone-800 antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- סרגל עליון -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+    <header class="bg-white/95 border-b border-stone-200 sticky top-0 z-10 shadow-sm">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-3">
-                <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-sm">
+                <div class="bg-rose-900 text-white p-2.5 rounded-xl shadow-sm">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-xl font-bold text-slate-900">הספרייה הביתית שלי</h1>
-                    <p class="text-xs text-slate-500" id="statsText">טוען נתונים...</p>
+                    <h1 class="text-xl font-bold text-stone-900">הספרייה הביתית שלי</h1>
+                    <p class="text-xs text-stone-500" id="statsText">טוען נתונים...</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-2 w-full sm:w-auto">
-                <button onclick="openAddModal()" class="flex-1 sm:flex-none bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 px-4 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 text-sm">
+                <button onclick="openAddModal()" class="flex-1 sm:flex-none bg-rose-900 hover:bg-rose-950 text-white font-medium py-2.5 px-4 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 text-sm">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path>
                     </svg>
                     הוסף ספר
                 </button>
                 <div class="relative" id="pdfDropdownWrapper">
-                    <button onclick="handlePdfButtonClick(event)" title="הורד רשימת ספרים לפי א&#34;ב (PDF)" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-medium py-2.5 px-3.5 rounded-xl transition-colors flex items-center justify-center gap-1.5 text-sm">
+                    <button onclick="handlePdfButtonClick(event)" title="הורד רשימת ספרים לפי א&#34;ב (PDF)" class="bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 font-medium py-2.5 px-3.5 rounded-xl transition-colors flex items-center justify-center gap-1.5 text-sm">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-6 4h4"></path>
                         </svg>
                         <span>רשימה</span>
                     </button>
-                    <div id="pdfMenu" class="hidden absolute left-0 mt-2 w-60 bg-white rounded-xl shadow-lg border border-slate-200 py-1.5 z-50 text-right">
-                        <button type="button" onclick="exportPDF(true); closePdfMenu();" class="w-full text-right px-4 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex flex-col gap-0.5">
+                    <div id="pdfMenu" class="hidden absolute left-0 mt-2 w-60 bg-white rounded-xl shadow-lg border border-stone-200 py-1.5 z-50 text-right">
+                        <button type="button" onclick="exportPDF(true); closePdfMenu();" class="w-full text-right px-4 py-2 text-xs text-stone-700 hover:bg-rose-50 hover:text-rose-900 flex flex-col gap-0.5">
                             <span class="font-semibold">הורד לפי הסינון הנוכחי</span>
-                            <span id="pdfFilteredSubtitle" class="text-[11px] text-slate-500 truncate"></span>
+                            <span id="pdfFilteredSubtitle" class="text-[11px] text-stone-500 truncate"></span>
                         </button>
-                        <div class="border-t border-slate-100 my-1"></div>
-                        <button type="button" onclick="exportPDF(false); closePdfMenu();" class="w-full text-right px-4 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex flex-col gap-0.5">
+                        <div class="border-t border-stone-100 my-1"></div>
+                        <button type="button" onclick="exportPDF(false); closePdfMenu();" class="w-full text-right px-4 py-2 text-xs text-stone-700 hover:bg-rose-50 hover:text-rose-900 flex flex-col gap-0.5">
                             <span class="font-semibold">הורד את כל הספרייה</span>
-                            <span id="pdfAllSubtitle" class="text-[11px] text-slate-500"></span>
+                            <span id="pdfAllSubtitle" class="text-[11px] text-stone-500"></span>
                         </button>
                     </div>
                 </div>
@@ -94,35 +94,35 @@
     <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 w-full flex-grow">
         
         <!-- אזור חיפוש וסינון (נעוץ למעלה) -->
-        <div class="bg-white/95 backdrop-blur-sm p-3 rounded-2xl shadow-sm border border-slate-200 mb-5 sticky top-20 z-20">
+        <div class="bg-white/95 backdrop-blur-sm p-3 rounded-2xl shadow-sm border border-stone-200 mb-5 sticky top-20 z-20">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
                 <!-- שדה חיפוש חופשי -->
                 <div class="sm:col-span-2 lg:col-span-6 relative">
                     <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                        <svg class="h-4 w-4 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <svg class="h-4 w-4 text-stone-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                             <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"></path>
                         </svg>
                     </div>
-                    <input type="text" id="searchInput" oninput="renderLibrary()" placeholder="חפש לפי שם ספר, מחבר, חדר, קיר או מדף..." class="block w-full pr-9 pl-3 py-2 border border-slate-300 rounded-xl leading-5 bg-slate-50 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-xs transition-colors">
+                    <input type="text" id="searchInput" oninput="renderLibrary()" placeholder="חפש לפי שם ספר, מחבר, חדר, קיר או מדף..." class="block w-full pr-9 pl-3 py-2 border border-stone-300 rounded-xl leading-5 bg-stone-50 placeholder-stone-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-rose-800 focus:border-rose-800 text-xs transition-colors">
                 </div>
 
                 <!-- סינון לפי חדר -->
                 <div class="lg:col-span-2">
-                    <select id="roomFilter" onchange="onRoomFilterChange()" class="block w-full py-2 px-2.5 border border-slate-300 bg-slate-50 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-xs transition-colors">
+                    <select id="roomFilter" onchange="onRoomFilterChange()" class="block w-full py-2 px-2.5 border border-stone-300 bg-stone-50 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-rose-800 focus:border-rose-800 text-xs transition-colors">
                         <option value>כל החדרים</option>
                     </select>
                 </div>
 
                 <!-- סינון לפי קיר (כיוון) -->
                 <div class="lg:col-span-2">
-                    <select id="wallFilter" onchange="onWallFilterChange()" class="block w-full py-2 px-2.5 border border-slate-300 bg-slate-50 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-xs transition-colors">
+                    <select id="wallFilter" onchange="onWallFilterChange()" class="block w-full py-2 px-2.5 border border-stone-300 bg-stone-50 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-rose-800 focus:border-rose-800 text-xs transition-colors">
                         <option value>כל הקירות</option>
                     </select>
                 </div>
 
                 <!-- סינון לפי מדף -->
                 <div class="lg:col-span-2">
-                    <select id="shelfFilter" onchange="renderLibrary()" class="block w-full py-2 px-2.5 border border-slate-300 bg-slate-50 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-xs transition-colors">
+                    <select id="shelfFilter" onchange="renderLibrary()" class="block w-full py-2 px-2.5 border border-stone-300 bg-stone-50 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-rose-800 focus:border-rose-800 text-xs transition-colors">
                         <option value>כל המדפים</option>
                     </select>
                 </div>
@@ -152,38 +152,38 @@
                 <input type="hidden" id="bookId">
                 
                 <div>
-                    <label for="bookTitle" class="block text-sm font-medium text-slate-700 mb-1">שם הספר *</label>
-                    <input type="text" id="bookTitle" required placeholder="למשל: אורות התשובה" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <label for="bookTitle" class="block text-sm font-medium text-stone-700 mb-1">שם הספר *</label>
+                    <input type="text" id="bookTitle" required placeholder="למשל: אורות התשובה" class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-800">
                 </div>
 
                 <div>
-                    <label for="bookAuthor" class="block text-sm font-medium text-slate-700 mb-1">שם המחבר *</label>
-                    <input type="text" id="bookAuthor" required placeholder="למשל: הראי&#34;ה קוק" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <label for="bookAuthor" class="block text-sm font-medium text-stone-700 mb-1">שם המחבר *</label>
+                    <input type="text" id="bookAuthor" required placeholder="למשל: הראי&#34;ה קוק" class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-800">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                        <label for="bookRoom" class="block text-sm font-medium text-slate-700 mb-1">חדר *</label>
-                        <input type="text" id="bookRoom" list="roomsList" required placeholder="למשל: אלחנן" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <label for="bookRoom" class="block text-sm font-medium text-stone-700 mb-1">חדר *</label>
+                        <input type="text" id="bookRoom" list="roomsList" required placeholder="למשל: אלחנן" class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-800">
                         <datalist id="roomsList"></datalist>
                     </div>
                     <div>
-                        <label for="bookWall" class="block text-sm font-medium text-slate-700 mb-1">קיר (כיוון) *</label>
-                        <input type="text" id="bookWall" list="wallsList" required placeholder="למשל: קיר מערבי" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <label for="bookWall" class="block text-sm font-medium text-stone-700 mb-1">קיר (כיוון) *</label>
+                        <input type="text" id="bookWall" list="wallsList" required placeholder="למשל: קיר מערבי" class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-800">
                         <datalist id="wallsList"></datalist>
                     </div>
                     <div>
-                        <label for="bookShelf" class="block text-sm font-medium text-slate-700 mb-1">מדף *</label>
-                        <input type="text" id="bookShelf" list="shelvesList" required placeholder="למשל: מדף 1 (תחתון)" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <label for="bookShelf" class="block text-sm font-medium text-stone-700 mb-1">מדף *</label>
+                        <input type="text" id="bookShelf" list="shelvesList" required placeholder="למשל: מדף 1 (תחתון)" class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-800">
                         <datalist id="shelvesList"></datalist>
                     </div>
                 </div>
 
                 <div class="pt-4 flex justify-end gap-3">
-                    <button type="button" onclick="closeModal()" class="px-4 py-2 text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl font-medium transition-colors">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-xl font-medium transition-colors">
                         ביטול
                     </button>
-                    <button type="submit" class="px-5 py-2 text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl font-medium shadow-sm transition-colors">
+                    <button type="submit" class="px-5 py-2 text-white bg-rose-900 hover:bg-rose-950 rounded-xl font-medium shadow-sm transition-colors">
                         שמור ספר
                     </button>
                 </div>
@@ -192,23 +192,23 @@
     </div>
 
     <!-- חלון אישור מחיקת ספר -->
-    <div id="deleteModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div id="deleteModal" class="fixed inset-0 bg-stone-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
         <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full overflow-hidden transform transition-all">
             <div class="p-6 text-center">
-                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 text-red-600 mb-4">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-rose-100 text-rose-800 mb-4">
                     <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
                     </svg>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 mb-2">האם אתה בטוח?</h3>
-                <p class="text-sm text-slate-600 mb-6">
-                    האם למחוק את הספר <span id="deleteBookTitle" class="font-bold text-slate-800"></span> מהספרייה?
+                <h3 class="text-lg font-bold text-stone-800 mb-2">האם אתה בטוח?</h3>
+                <p class="text-sm text-stone-600 mb-6">
+                    האם למחוק את הספר <span id="deleteBookTitle" class="font-bold text-stone-800"></span> מהספרייה?
                 </p>
                 <div class="flex justify-center gap-3">
-                    <button type="button" onclick="closeDeleteModal()" class="flex-1 px-4 py-2 text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl font-medium transition-colors text-sm">
+                    <button type="button" onclick="closeDeleteModal()" class="flex-1 px-4 py-2 text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-xl font-medium transition-colors text-sm">
                         ביטול
                     </button>
-                    <button type="button" onclick="confirmDeleteBook()" class="flex-1 px-4 py-2 text-white bg-red-600 hover:bg-red-700 rounded-xl font-medium shadow-sm transition-colors text-sm">
+                    <button type="button" onclick="confirmDeleteBook()" class="flex-1 px-4 py-2 text-white bg-rose-800 hover:bg-rose-900 rounded-xl font-medium shadow-sm transition-colors text-sm">
                         כן, מחק
                     </button>
                 </div>
@@ -217,12 +217,12 @@
     </div>
 
     <!-- הודעת Toast קטנה במקום alert -->
-    <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white px-5 py-2.5 rounded-full shadow-lg text-sm font-medium opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-stone-800 text-white px-5 py-2.5 rounded-full shadow-lg text-sm font-medium opacity-0 pointer-events-none transition-opacity duration-300 z-50">
         פעולה בוצעה בהצלחה
     </div>
 
     <!-- כפתור חזרה למעלה (פינה ימנית תחתונה) -->
-    <button id="backToTopBtn" onclick="scrollToTop()" title="חזרה למעלה" class="fixed bottom-5 right-5 bg-indigo-600 hover:bg-indigo-700 text-white p-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-40 flex items-center justify-center">
+    <button id="backToTopBtn" onclick="scrollToTop()" title="חזרה למעלה" class="fixed bottom-5 right-5 bg-rose-900 hover:bg-rose-950 text-white p-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-40 flex items-center justify-center">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
         </svg>
@@ -480,20 +480,20 @@
                     acc + Object.values(shelves).reduce((sAcc, arr) => sAcc + arr.length, 0), 0);
 
                 html += `
-                    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <section class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
                         <!-- כותרת החדר -->
-                        <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
+                        <div class="bg-rose-950 text-white px-5 py-3.5 flex items-center justify-between">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-300"></span>
                                 <h2 class="text-lg font-bold">חדר: ${escapeHtml(room)}</h2>
                             </div>
-                            <span class="text-xs font-medium bg-indigo-500/30 text-indigo-100 border border-indigo-400/30 px-2.5 py-1 rounded-full">
+                            <span class="text-xs font-medium bg-rose-800/60 text-rose-100 border border-rose-700/60 px-2.5 py-1 rounded-full">
                                 ${roomBookCount} ספרים
                             </span>
                         </div>
                         
                         <!-- רשימת הקירות בחדר -->
-                        <div class="divide-y divide-slate-200">
+                        <div class="divide-y divide-stone-200">
                 `;
 
                 Object.keys(walls).sort().forEach(wall => {
@@ -503,19 +503,19 @@
                     html += `
                         <div>
                             <!-- כותרת הקיר (כיוון) -->
-                            <div class="bg-slate-100/80 px-5 py-2.5 border-b border-slate-200 flex items-center justify-between">
-                                <div class="flex items-center gap-2 text-slate-700 font-bold text-sm">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <div class="bg-stone-100/80 px-5 py-2.5 border-b border-stone-200 flex items-center justify-between">
+                                <div class="flex items-center gap-2 text-stone-700 font-bold text-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-rose-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                                     </svg>
                                     <span>${escapeHtml(wall)}</span>
                                 </div>
-                                <span class="text-xs text-slate-500">${wallBookCount} ספרים</span>
+                                <span class="text-xs text-stone-500">${wallBookCount} ספרים</span>
                             </div>
 
                             <!-- רשימת המדפים בקיר -->
-                            <div class="divide-y divide-slate-100">
+                            <div class="divide-y divide-stone-100">
                     `;
 
                     Object.keys(shelves).sort().forEach(shelf => {
@@ -523,12 +523,12 @@
                         html += `
                             <div class="p-5">
                                 <!-- כותרת המדף -->
-                                <div class="flex items-center gap-2 mb-3 text-sm font-semibold text-indigo-700 bg-indigo-50/70 inline-flex px-3 py-1 rounded-lg">
+                                <div class="flex items-center gap-2 mb-3 text-sm font-semibold text-rose-900 bg-rose-50/80 inline-flex px-3 py-1 rounded-lg">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                                     </svg>
                                     <span>${escapeHtml(shelf)}</span>
-                                    <span class="text-indigo-400 font-normal text-xs">(${shelfBooks.length})</span>
+                                    <span class="text-rose-500 font-normal text-xs">(${shelfBooks.length})</span>
                                 </div>
 
                                 <!-- כרטיסיות הספרים במדף -->
@@ -537,18 +537,18 @@
 
                         shelfBooks.sort((a, b) => a.title.localeCompare(b.title)).forEach(book => {
                             html += `
-                                <div class="group flex items-start justify-between p-2.5 rounded-xl border border-slate-100 bg-slate-50/60 hover:bg-indigo-50/40 hover:border-indigo-200 transition-colors">
+                                <div class="group flex items-start justify-between p-2.5 rounded-xl border border-stone-200/70 bg-stone-50/60 hover:bg-rose-50/40 hover:border-rose-200 transition-colors">
                                     <div class="min-w-0 flex-1 pl-2">
-                                        <h4 class="font-bold text-slate-800 text-xs truncate" title="${escapeHtml(book.title)}">${escapeHtml(book.title)}</h4>
-                                        <p class="text-[11px] text-slate-500 mt-0.5 truncate" title="${escapeHtml(book.author)}">${escapeHtml(book.author)}</p>
+                                        <h4 class="font-bold text-stone-800 text-xs truncate" title="${escapeHtml(book.title)}">${escapeHtml(book.title)}</h4>
+                                        <p class="text-[11px] text-stone-500 mt-0.5 truncate" title="${escapeHtml(book.author)}">${escapeHtml(book.author)}</p>
                                     </div>
                                     <div class="flex items-center gap-1 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
-                                        <button onclick="openEditModal('${book.id}')" title="ערוך ספר" class="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-100 rounded-lg transition-colors">
+                                        <button onclick="openEditModal('${book.id}')" title="ערוך ספר" class="p-1.5 text-stone-400 hover:text-rose-900 hover:bg-rose-100 rounded-lg transition-colors">
                                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                             </svg>
                                         </button>
-                                        <button onclick="openDeleteModal('${book.id}')" title="מחק ספר" class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-100 rounded-lg transition-colors">
+                                        <button onclick="openDeleteModal('${book.id}')" title="מחק ספר" class="p-1.5 text-stone-400 hover:text-red-700 hover:bg-red-100 rounded-lg transition-colors">
                                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                             </svg>
@@ -822,7 +822,7 @@
                 ctx.textAlign = 'left';
                 ctx.fillText(`${sorted.length} ספרים • ${today}`, leftX, marginTop + 18);
 
-                ctx.strokeStyle = '#4f46e5';
+                ctx.strokeStyle = '#881337';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
                 ctx.moveTo(leftX, marginTop + 28);
@@ -835,14 +835,14 @@
             function drawTableHeader(ctx, y) {
                 let xRight = W - marginX;
                 ctx.save();
-                ctx.fillStyle = '#eef2ff';
+                ctx.fillStyle = '#fff1f2';
                 ctx.fillRect(marginX, y, contentW, headerRowH);
-                ctx.strokeStyle = '#cbd5e1';
+                ctx.strokeStyle = '#d6d3d1';
                 ctx.lineWidth = 1;
                 ctx.strokeRect(marginX, y, contentW, headerRowH);
 
                 ctx.font = '700 11px "Heebo", Arial, sans-serif';
-                ctx.fillStyle = '#312e81';
+                ctx.fillStyle = '#4c0519';
                 ctx.textBaseline = 'middle';
                 ctx.direction = 'rtl';
 
